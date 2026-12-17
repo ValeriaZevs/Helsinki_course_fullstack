@@ -1,16 +1,17 @@
-const Person = ({ person }) => {
+const Person = ({ person, onDelete }) => {
   return (
     <div>
-      {person.name} {person.number}
+      {person.name} {person.number}{' '}
+      <button onClick={() => onDelete(person)}>delete</button>
     </div>
   )
 }
 
-const Persons = ({ persons }) => {
+const Persons = ({ persons, onDelete }) => {
   return (
     <div>
       {persons.map((person) => (
-        <Person key={person.id} person={person} />
+        <Person key={person.id} person={person} onDelete={onDelete} />
       ))}
     </div>
   )
